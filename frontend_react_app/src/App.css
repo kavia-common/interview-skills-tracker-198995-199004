@@ -1,104 +1,610 @@
-/* CSS Variables for Theme Management */
+/* Interview Skills Tracker - light theme (primary: #3b82f6, success/accent: #06b6d4)
+   Single styling approach: plain CSS.
+*/
 :root {
-  /* Light theme colors */
-  --bg-primary: #ffffff;
-  --bg-secondary: #f8f9fa;
-  --text-primary: #282c34;
-  --text-secondary: #61dafb;
-  --border-color: #e9ecef;
-  --button-bg: #007bff;
-  --button-text: #ffffff;
+  --bg: #f9fafb;
+  --surface: #ffffff;
+  --surface-2: #f3f4f6;
+
+  --text: #111827;
+  --muted: #6b7280;
+
+  --border: #e5e7eb;
+
+  --primary: #3b82f6;
+  --primary-600: #2563eb;
+  --accent: #06b6d4;
+
+  --danger: #ef4444;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow: 0 10px 20px rgba(17, 24, 39, 0.08);
+
+  --radius: 14px;
+
+  --sidebar-w: 272px;
+  --topbar-h: 64px;
+
+  --focus: 0 0 0 3px rgba(59, 130, 246, 0.25);
 }
 
-[data-theme="dark"] {
-  /* Dark theme colors */
-  --bg-primary: #1a1a1a;
-  --bg-secondary: #282c34;
-  --text-primary: #ffffff;
-  --text-secondary: #61dafb;
-  --border-color: #404040;
-  --button-bg: #0056b3;
-  --button-text: #ffffff;
+* {
+  box-sizing: border-box;
 }
 
-.App {
-  text-align: center;
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* ---------- Layout ---------- */
+.AppShell {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) 1fr;
   min-height: 100vh;
-  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: var(--bg-secondary);
-  min-height: 100vh;
+.Sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 18px 14px;
   display: flex;
   flex-direction: column;
+  gap: 14px;
+}
+
+.SidebarBrand {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: var(--text-primary);
-  transition: background-color 0.3s ease;
-  position: relative;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 10px 8px;
 }
 
-.App-link {
-  color: var(--text-secondary);
-  transition: color 0.3s ease;
+.BrandMark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-.theme-toggle {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  background-color: var(--button-bg);
-  color: var(--button-text);
-  border: none;
-  border-radius: 8px;
-  padding: 10px 20px;
+.BrandDot {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.95), rgba(6, 182, 212, 0.95));
+  box-shadow: var(--shadow-sm);
+}
+
+.BrandTitle {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.BrandTitle strong {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.BrandTitle span {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.SidebarNav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px;
+}
+
+.NavItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--text);
+  border: 1px solid transparent;
+}
+
+.NavItem:hover {
+  background: rgba(59, 130, 246, 0.06);
+  border-color: rgba(59, 130, 246, 0.12);
+}
+
+.NavItemActive {
+  background: rgba(59, 130, 246, 0.12);
+  border-color: rgba(59, 130, 246, 0.2);
+}
+
+.NavIcon {
+  width: 26px;
+  height: 26px;
+  border-radius: 10px;
+  background: rgba(59, 130, 246, 0.1);
+  display: grid;
+  place-items: center;
+  color: var(--primary);
+  font-weight: 700;
+  flex: 0 0 auto;
+}
+
+.SidebarFooter {
+  margin-top: auto;
+  padding: 10px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.LayoutMain {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.TopBar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  height: var(--topbar-h);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  background: rgba(249, 250, 251, 0.8);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.TopBarTitle {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.TopBarTitle h1 {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
+
+.TopBarTitle p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.TopBarActions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.MainContent {
+  padding: 18px;
+  max-width: 1120px;
+  width: 100%;
+}
+
+/* ---------- UI ---------- */
+.Row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.Grid {
+  display: grid;
+  gap: 14px;
+}
+
+.Grid2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.Grid3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 980px) {
+  .Grid3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 720px) {
+  .Grid2,
+  .Grid3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.Card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 14px;
+  min-width: 0;
+}
+
+.CardHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.CardTitle {
+  margin: 0;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.CardSubtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.Badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.BadgePrimary {
+  background: rgba(59, 130, 246, 0.12);
+  border-color: rgba(59, 130, 246, 0.25);
+  color: var(--primary-600);
+}
+
+.BadgeAccent {
+  background: rgba(6, 182, 212, 0.12);
+  border-color: rgba(6, 182, 212, 0.25);
+  color: #0e7490;
+}
+
+.Btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 9px 12px;
+  border-radius: 12px;
   cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  font-weight: 700;
 }
 
-.theme-toggle:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-  opacity: 0.9;
+.Btn:hover {
+  border-color: rgba(59, 130, 246, 0.35);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.08);
 }
 
-.theme-toggle:active {
-  transform: translateY(0);
+.Btn:focus {
+  outline: none;
+  box-shadow: var(--focus);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.BtnPrimary {
+  border-color: rgba(59, 130, 246, 0.35);
+  background: var(--primary);
+  color: white;
+}
+
+.BtnPrimary:hover {
+  background: var(--primary-600);
+  border-color: rgba(37, 99, 235, 0.6);
+}
+
+.BtnDanger {
+  border-color: rgba(239, 68, 68, 0.35);
+  background: rgba(239, 68, 68, 0.08);
+  color: #991b1b;
+}
+
+.BtnSmall {
+  padding: 7px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+.Input,
+.Select,
+.TextArea {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.Input:focus,
+.Select:focus,
+.TextArea:focus {
+  outline: none;
+  box-shadow: var(--focus);
+  border-color: rgba(59, 130, 246, 0.6);
+}
+
+.TextArea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.FormGrid {
+  display: grid;
+  gap: 12px;
+}
+
+.FormRow2 {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 720px) {
+  .FormRow2 {
+    grid-template-columns: 1fr;
   }
-  to {
-    transform: rotate(360deg);
-  }
 }
 
-/* Responsive design for mobile */
-@media (max-width: 768px) {
-  .theme-toggle {
-    top: 10px;
-    right: 10px;
-    padding: 8px 16px;
-    font-size: 12px;
+.Label {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.HelpText {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.Table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.Table th,
+.Table td {
+  text-align: left;
+  padding: 10px 10px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  vertical-align: top;
+}
+
+.Table th {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.TableActions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.EmptyState {
+  border: 1px dashed rgba(107, 114, 128, 0.35);
+  background: rgba(255, 255, 255, 0.6);
+  padding: 16px;
+  border-radius: var(--radius);
+  color: var(--muted);
+}
+
+.Kbd {
+  padding: 2px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 12px;
+}
+
+/* ---------- Modal ---------- */
+.ModalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.4);
+  display: grid;
+  place-items: center;
+  z-index: 50;
+  padding: 18px;
+}
+
+.Modal {
+  width: min(680px, 100%);
+  background: var(--surface);
+  border-radius: calc(var(--radius) + 6px);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.ModalHeader {
+  padding: 14px 14px 10px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ModalHeader h2 {
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+}
+
+.ModalHeader p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.ModalBody {
+  padding: 14px;
+}
+
+.ModalFooter {
+  padding: 12px 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* ---------- Toasts ---------- */
+.ToastHost {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  display: grid;
+  gap: 10px;
+  z-index: 80;
+}
+
+.Toast {
+  width: min(360px, calc(100vw - 28px));
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 10px 12px;
+  display: grid;
+  gap: 4px;
+}
+
+.ToastTitle {
+  font-weight: 900;
+  font-size: 12px;
+}
+
+.ToastMsg {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ToastAccent {
+  border-left: 4px solid var(--accent);
+}
+.ToastPrimary {
+  border-left: 4px solid var(--primary);
+}
+.ToastDanger {
+  border-left: 4px solid var(--danger);
+}
+
+/* ---------- Charts ---------- */
+.ChartWrap {
+  width: 100%;
+  overflow: hidden;
+}
+
+.ChartLegend {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.LegendItem {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.LegendDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+}
+
+hr.Divider {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 12px 0;
+}
+
+/* ---------- Mobile ---------- */
+.MobileNavBtn {
+  display: none;
+}
+
+@media (max-width: 980px) {
+  .AppShell {
+    grid-template-columns: 1fr;
+  }
+
+  .Sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: min(var(--sidebar-w), 86vw);
+    transform: translateX(-110%);
+    transition: transform 0.2s ease;
+    z-index: 60;
+    box-shadow: var(--shadow);
+  }
+
+  .SidebarOpen {
+    transform: translateX(0);
+  }
+
+  .MobileNavBtn {
+    display: inline-flex;
+  }
+
+  .TopBar {
+    padding: 12px 14px;
+  }
+
+  .MainContent {
+    padding: 14px;
   }
 }
